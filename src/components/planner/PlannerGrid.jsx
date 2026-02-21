@@ -56,117 +56,143 @@ export default function PlannerGrid({
     setPicker(null);
   };
 
+  const COL_WIDTH = "w-[13%]"; // 5 equal day columns
+
   return (
     <div ref={gridRef} className="overflow-x-auto">
-      <div className="min-w-[700px]">
-        {/* Header Row */}
-        <div className="grid grid-cols-[200px_repeat(5,1fr)] gap-1 mb-1">
-          <div className="px-3 py-2" />
-          {weekDays.map((day) => {
-            const event = getEvent(day);
-            const today = isToday(day);
-            return (
-              <div
-                key={day.toISOString()}
-                className={`text-center rounded-xl px-2 py-3 transition-all
-                  ${today
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-200"
-                    : "bg-gray-50 text-gray-700"
-                  }`}
-              >
-                <div className={`text-xs font-semibold uppercase tracking-wider mb-0.5
-                  ${today ? "text-blue-100" : "text-gray-400"}`}>
-                  {format(day, "EEE")}
-                </div>
-                <div className={`text-lg font-bold ${today ? "text-white" : "text-gray-900"}`}>
-                  {format(day, "d")}
-                </div>
-                <div className={`text-[10px] ${today ? "text-blue-200" : "text-gray-400"}`}>
-                  {format(day, "MMM")}
-                </div>
-                {event && (
-                  <div className="mt-1.5">
-                    <EventChip event={event} />
+      <table className="w-full min-w-[700px] border-separate border-spacing-0">
+        <colgroup>
+          <col style={{ width: "200px" }} />
+          <col style={{ width: "calc((100% - 200px) / 5)" }} />
+          <col style={{ width: "calc((100% - 200px) / 5)" }} />
+          <col style={{ width: "calc((100% - 200px) / 5)" }} />
+          <col style={{ width: "calc((100% - 200px) / 5)" }} />
+          <col style={{ width: "calc((100% - 200px) / 5)" }} />
+        </colgroup>
+
+        <thead>
+          {/* Day header */}
+          <tr>
+            <th className="pb-1 pr-1" />
+            {weekDays.map((day) => {
+              const event = getEvent(day);
+              const today = isToday(day);
+              return (
+                <th key={day.toISOString()} className="pb-1 px-0.5 align-top">
+                  <div
+                    className={`text-center rounded-xl px-2 py-3 transition-all
+                      ${today
+                        ? "bg-blue-600 text-white shadow-lg shadow-blue-200"
+                        : "bg-gray-50 text-gray-700"
+                      }`}
+                  >
+                    <div className={`text-xs font-semibold uppercase tracking-wider mb-0.5
+                      ${today ? "text-blue-100" : "text-gray-400"}`}>
+                      {format(day, "EEE")}
+                    </div>
+                    <div className={`text-lg font-bold ${today ? "text-white" : "text-gray-900"}`}>
+                      {format(day, "d")}
+                    </div>
+                    <div className={`text-[10px] ${today ? "text-blue-200" : "text-gray-400"}`}>
+                      {format(day, "MMM")}
+                    </div>
+                    {event && (
+                      <div className="mt-1.5 flex justify-center">
+                        <EventChip event={event} />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                </th>
+              );
+            })}
+          </tr>
 
-        {/* Summary Row */}
-        <div className="grid grid-cols-[200px_repeat(5,1fr)] gap-1 mb-2">
-          <div className="px-3 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center">
-            Summary
-          </div>
-          {weekDays.map((day) => (
-            <div key={`sum-${day.toISOString()}`} className="py-1">
-              <DaySummary entries={getDayEntries(day)} />
-            </div>
-          ))}
-        </div>
+          {/* Summary row */}
+          <tr>
+            <th className="px-3 py-1 text-left">
+              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Summary</span>
+            </th>
+            {weekDays.map((day) => (
+              <th key={`sum-${day.toISOString()}`} className="py-1 px-0.5">
+                <DaySummary entries={getDayEntries(day)} />
+              </th>
+            ))}
+          </tr>
+        </thead>
 
-        {/* Member Rows */}
-        <div className="space-y-1">
+        <tbody>
           {members.map((member, memberIdx) => {
             const isCurrentUser = member.email === currentUserEmail;
             return (
-              <motion.div
+              <motion.tr
                 key={member.email}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: memberIdx * 0.03 }}
-                className={`grid grid-cols-[200px_repeat(5,1fr)] gap-1 items-center rounded-xl py-1 px-1
-                  ${isCurrentUser
-                    ? "bg-blue-50/50 border border-blue-100"
-                    : "hover:bg-gray-50/50"
-                  }`}
+                className={isCurrentUser ? "" : "group"}
               >
-                <div className="flex items-center gap-2.5 px-2">
-                  <MemberAvatar name={member.name} index={memberIdx} />
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-gray-900 truncate">
-                      {member.name}
-                      {isCurrentUser && (
-                        <span className="ml-1.5 text-[10px] font-semibold text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded-full">
-                          You
-                        </span>
+                <td
+                  className={`py-1 pr-1 rounded-l-xl
+                    ${isCurrentUser ? "bg-blue-50/50" : "group-hover:bg-gray-50/50"}`}
+                >
+                  <div className={`flex items-center gap-2.5 px-2 py-1 rounded-xl
+                    ${isCurrentUser ? "border-l border-y border-blue-100" : ""}`}
+                    style={{ borderRight: "none" }}
+                  >
+                    <MemberAvatar name={member.name} index={memberIdx} />
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-gray-900 truncate">
+                        {member.name}
+                        {isCurrentUser && (
+                          <span className="ml-1.5 text-[10px] font-semibold text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded-full">
+                            You
+                          </span>
+                        )}
+                      </div>
+                      {member.role && (
+                        <div className="text-[11px] text-gray-400 truncate">{member.role}</div>
                       )}
                     </div>
-                    {member.role && (
-                      <div className="text-[11px] text-gray-400 truncate">{member.role}</div>
-                    )}
                   </div>
-                </div>
+                </td>
 
-                {weekDays.map((day) => {
+                {weekDays.map((day, dayIdx) => {
                   const entry = getEntry(member.email, day);
                   const cellKey = `${member.email}-${format(day, "yyyy-MM-dd")}`;
                   const isPickerOpen = picker === cellKey;
+                  const isLast = dayIdx === 4;
 
                   return (
-                    <div key={cellKey} className="relative status-picker-zone px-0.5">
-                      <StatusBadge
-                        status={entry?.status}
-                        onClick={() => handleCellClick(member, day)}
-                        isEditable={isCurrentUser}
-                      />
-                      {isPickerOpen && (
-                        <StatusPicker
-                          isOpen={true}
-                          onSelect={(status) => handleStatusSelect(member, day, status)}
-                          onClose={() => setPicker(null)}
-                          position={{ top: "100%", left: "50%", transform: "translateX(-50%)" }}
+                    <td
+                      key={cellKey}
+                      className={`py-1 px-0.5
+                        ${isCurrentUser ? "bg-blue-50/50" : "group-hover:bg-gray-50/50"}
+                        ${isLast && isCurrentUser ? "rounded-r-xl" : ""}
+                        ${isLast ? "pr-1" : ""}`}
+                    >
+                      <div className="relative status-picker-zone h-[44px]">
+                        <StatusBadge
+                          status={entry?.status}
+                          onClick={() => handleCellClick(member, day)}
+                          isEditable={isCurrentUser}
                         />
-                      )}
-                    </div>
+                        {isPickerOpen && (
+                          <StatusPicker
+                            isOpen={true}
+                            onSelect={(status) => handleStatusSelect(member, day, status)}
+                            onClose={() => setPicker(null)}
+                            position={{ top: "100%", left: "50%", transform: "translateX(-50%)" }}
+                          />
+                        )}
+                      </div>
+                    </td>
                   );
                 })}
-              </motion.div>
+              </motion.tr>
             );
           })}
-        </div>
-      </div>
+        </tbody>
+      </table>
     </div>
   );
 }
