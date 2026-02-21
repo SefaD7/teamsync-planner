@@ -5,7 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 
-export default function AiSuggestions({ weekEntries, members, weekDays }) {
+export default function AiSuggestions({ weekEntries, members, weekDays, events = [] }) {
   const [suggestions, setSuggestions] = useState(null);
   const [loading, setLoading] = useState(false);
   const [expanded, setExpanded] = useState(true);
