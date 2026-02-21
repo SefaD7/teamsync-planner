@@ -190,12 +190,33 @@ Return as JSON.`,
             </div>
           </div>
 
-          <WeekNavigation
-            currentDate={currentDate}
-            onPrev={() => setCurrentDate(subWeeks(currentDate, 1))}
-            onNext={() => setCurrentDate(addWeeks(currentDate, 1))}
-            onToday={() => setCurrentDate(new Date())}
-          />
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <WeekNavigation
+              currentDate={currentDate}
+              onPrev={() => setCurrentDate(subWeeks(currentDate, 1))}
+              onNext={() => setCurrentDate(addWeeks(currentDate, 1))}
+              onToday={() => setCurrentDate(new Date())}
+            />
+            {!isLoading && (
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-full">
+                  <span className="text-base">🏢</span>
+                  <span className="text-sm font-bold text-emerald-700">{weekSummary.office}</span>
+                  <span className="text-xs text-emerald-500 hidden sm:inline">days</span>
+                </div>
+                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-full">
+                  <span className="text-base">🏡</span>
+                  <span className="text-sm font-bold text-amber-700">{weekSummary.wfh}</span>
+                  <span className="text-xs text-amber-500 hidden sm:inline">days</span>
+                </div>
+                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 border border-rose-200 rounded-full">
+                  <span className="text-base">🏝️</span>
+                  <span className="text-sm font-bold text-rose-700">{weekSummary.leave}</span>
+                  <span className="text-xs text-rose-500 hidden sm:inline">days</span>
+                </div>
+              </div>
+            )}
+          </div>
         </motion.div>
 
         {/* Main Grid */}
