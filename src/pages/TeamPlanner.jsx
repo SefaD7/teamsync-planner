@@ -253,6 +253,7 @@ Return as JSON.`,
               weekEntries={entries}
               members={members}
               weekDays={weekDays}
+              events={events}
             />
           </motion.div>
         )}
