@@ -13,7 +13,11 @@ const STATUS_CONFIG = {
   wfh: {
     emoji: "🏡",
     label: "WFH",
-...
+    bg: "bg-amber-100",
+    border: "border-amber-300",
+    text: "text-amber-800",
+    dot: "bg-amber-500",
+  },
   leave: {
     emoji: "🏝️",
     label: "Leave",
