@@ -65,7 +65,11 @@ Return as JSON with format: {"suggestions": [{"day": "Monday", "emoji": "🍕", 
       },
     });
 
-    setSuggestions(result.suggestions);
+    const dayOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    const sorted = (result.suggestions || []).sort(
+      (a, b) => dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day)
+    );
+    setSuggestions(sorted);
     setLoading(false);
   };
 
