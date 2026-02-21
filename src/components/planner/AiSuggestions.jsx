@@ -32,10 +32,16 @@ export default function AiSuggestions({ weekEntries, members, weekDays, events =
       return `${dayName} (${format(day, "MMM d")}): In Office: ${inOffice.join(", ") || "None"} | WFH: ${atHome.join(", ") || "None"} | Leave: ${onLeave.join(", ") || "None"}`;
     });
 
+    const eventsSummary = events.length > 0
+      ? `\n\nNotable Events This Week:\n${events.map(e => `${e.date} – ${e.emoji || ""} ${e.title}: ${e.summary}`).join("\n")}`
+      : "";
+
     const prompt = `You are a fun, creative team culture coordinator. Based on this team's weekly schedule, provide 3-4 short, specific, and fun suggestions for the team. Focus on days when many people are in the office together. Suggest things like team lunches, coffee catchups, after-work drinks, team meetings, collaborative sessions, etc. Be specific about which day and who could join. Keep each suggestion to 1-2 sentences max. Be playful and encouraging!
 
+If there are notable events or holidays that week (e.g. St. Patrick's Day, Valentine's Day, a big sporting event), creatively tie your suggestions to those events where it makes sense — themed lunches, relevant activities, or fun nods to the occasion. Make the suggestions feel timely and culturally relevant.
+
 Team Schedule:
-${daySummaries.join("\n")}
+${daySummaries.join("\n")}${eventsSummary}
 
 Return as JSON with format: {"suggestions": [{"day": "Monday", "emoji": "🍕", "text": "suggestion text"}]}`;
 
