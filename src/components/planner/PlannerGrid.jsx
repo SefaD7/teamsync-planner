@@ -46,6 +46,40 @@ export default function PlannerGrid({
     return entries.filter((e) => e.date === dateStr);
   };
 
+  // Returns members whose birthday should be shown on this day.
+  // If a birthday falls on Sat/Sun, it shows on the preceding Friday.
+  const getBirthdayMembers = (day) => {
+    const dayMonth = format(day, "MM-dd");
+    const dayOfWeek = getDay(day); // 0=Sun, 6=Sat
+
+    return members.filter((m) => {
+      if (!m.birthday) return false;
+      const bMonth = m.birthday.slice(5); // "MM-DD"
+
+      // Actual birthday on this day
+      if (bMonth === dayMonth) return true;
+
+      // Birthday falls on Saturday → show on Friday (dayOfWeek===5)
+      if (dayOfWeek === 5) {
+        const sat = format(new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1), "MM-dd");
+        const sun = format(new Date(day.getFullYear(), day.getMonth(), day.getDate() + 2), "MM-dd");
+        if (bMonth === sat || bMonth === sun) return true;
+      }
+
+      return false;
+    });
+  };
+
+  const isWeekendBirthday = (member, day) => {
+    if (!member.birthday) return false;
+    const bMonth = member.birthday.slice(5);
+    const dayOfWeek = getDay(day);
+    if (dayOfWeek !== 5) return false;
+    const sat = format(new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1), "MM-dd");
+    const sun = format(new Date(day.getFullYear(), day.getMonth(), day.getDate() + 2), "MM-dd");
+    return bMonth === sat || bMonth === sun;
+  };
+
   const handleCellClick = (member, day) => {
     if (member.email !== currentUserEmail) return;
     const key = `${member.email}-${format(day, "yyyy-MM-dd")}`;
