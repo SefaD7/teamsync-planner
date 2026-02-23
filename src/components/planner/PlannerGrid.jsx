@@ -136,6 +136,16 @@ export default function PlannerGrid({
                         <EventChip event={event} />
                       </div>
                     )}
+                    {(() => {
+                      const bMembers = getBirthdayMembers(day);
+                      if (bMembers.length === 0) return null;
+                      const weekend = bMembers.some((m) => isWeekendBirthday(m, day));
+                      return (
+                        <div className="mt-1 flex justify-center">
+                          <BirthdayChip members={bMembers} isWeekend={weekend} />
+                        </div>
+                      );
+                    })()}
                   </div>
                 </th>
               );
