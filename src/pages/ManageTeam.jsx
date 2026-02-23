@@ -43,6 +43,7 @@ export default function ManageTeam() {
       name: form.name,
       email: form.email,
       role: form.role,
+      birthday: form.birthday || null,
       avatar_color: AVATAR_COLORS[members.length % AVATAR_COLORS.length],
     };
 
@@ -54,13 +55,13 @@ export default function ManageTeam() {
 
     queryClient.invalidateQueries({ queryKey: ["teamMembers"] });
     setShowDialog(false);
-    setForm({ name: "", email: "", role: "" });
+    setForm({ name: "", email: "", role: "", birthday: "" });
     setEditingMember(null);
   };
 
   const handleEdit = (member) => {
     setEditingMember(member);
-    setForm({ name: member.name, email: member.email, role: member.role || "" });
+    setForm({ name: member.name, email: member.email, role: member.role || "", birthday: member.birthday || "" });
     setShowDialog(true);
   };
 
