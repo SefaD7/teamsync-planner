@@ -208,6 +208,15 @@ export default function ManageTeam() {
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
                 />
               </div>
+              <div className="space-y-2">
+                <Label>Birthday (optional)</Label>
+                <Input
+                  type="date"
+                  value={form.birthday}
+                  onChange={(e) => setForm({ ...form, birthday: e.target.value })}
+                />
+                <p className="text-xs text-gray-400">Used to celebrate birthdays on the team planner 🎂</p>
+              </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowDialog(false)}>
