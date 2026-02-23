@@ -1,11 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
-import { format, isToday, isPast, isSameDay } from "date-fns";
+import { format, isToday, isPast, isSameDay, getDay } from "date-fns";
 import { motion } from "framer-motion";
 import StatusBadge from "./StatusBadge";
 import StatusPicker from "./StatusPicker";
 import DaySummary from "./DaySummary";
 import MemberAvatar from "./MemberAvatar";
 import EventChip from "./EventChip";
+import BirthdayChip from "./BirthdayChip";
 
 export default function PlannerGrid({
   weekDays,
