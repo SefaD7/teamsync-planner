@@ -47,16 +47,16 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import TeamPlanner from './pages/TeamPlanner';
-import MySchedule from './pages/MySchedule';
 import ManageTeam from './pages/ManageTeam';
+import MySchedule from './pages/MySchedule';
+import TeamPlanner from './pages/TeamPlanner';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "TeamPlanner": TeamPlanner,
-    "MySchedule": MySchedule,
     "ManageTeam": ManageTeam,
+    "MySchedule": MySchedule,
+    "TeamPlanner": TeamPlanner,
 }
 
 export const pagesConfig = {

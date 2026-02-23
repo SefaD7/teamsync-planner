@@ -23,7 +23,7 @@ const AVATAR_COLORS = [
 export default function ManageTeam() {
   const [showDialog, setShowDialog] = useState(false);
   const [editingMember, setEditingMember] = useState(null);
-  const [form, setForm] = useState({ name: "", email: "", role: "" });
+  const [form, setForm] = useState({ name: "", email: "", role: "", birthday: "" });
   const [currentUser, setCurrentUser] = useState(null);
   const queryClient = useQueryClient();
 
