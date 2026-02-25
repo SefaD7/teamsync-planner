@@ -113,15 +113,23 @@ export default function PlannerGrid({
             {weekDays.map((day) => {
               const event = getEvent(day);
               const today = isToday(day);
+              const bMembers = getBirthdayMembers(day);
+              const hasBirthday = bMembers.length > 0;
+              const weekend = hasBirthday && bMembers.some((m) => isWeekendBirthday(m, day));
               return (
                 <th key={day.toISOString()} className="pb-1 px-0.5 align-top">
                   <div
-                    className={`text-center rounded-xl px-2 py-3 transition-all
-                      ${today
+                    className={`text-center rounded-xl px-2 py-3 transition-all relative overflow-hidden
+                      ${hasBirthday
+                        ? weekend
+                          ? "bg-gradient-to-b from-amber-50 to-orange-50 border-2 border-amber-300 shadow-lg shadow-amber-100"
+                          : "bg-gradient-to-b from-pink-50 to-fuchsia-50 border-2 border-pink-300 shadow-lg shadow-pink-100"
+                        : today
                         ? "bg-blue-600 text-white shadow-lg shadow-blue-200"
                         : "bg-gray-50 text-gray-700"
                       }`}
                   >
+                    <BirthdayCelebration active={hasBirthday} />
                     <div className={`text-xs font-semibold uppercase tracking-wider mb-0.5
                       ${today ? "text-blue-100" : "text-gray-400"}`}>
                       {format(day, "EEE")}
