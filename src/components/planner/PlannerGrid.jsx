@@ -7,6 +7,7 @@ import DaySummary from "./DaySummary";
 import MemberAvatar from "./MemberAvatar";
 import EventChip from "./EventChip";
 import BirthdayChip from "./BirthdayChip";
+import BirthdayCelebration from "./BirthdayCelebration";
 
 export default function PlannerGrid({
   weekDays,
