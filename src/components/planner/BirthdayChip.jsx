@@ -10,12 +10,14 @@ export default function BirthdayChip({ members, isWeekend = false }) {
     <Popover>
       <PopoverTrigger asChild>
         <motion.button
-          whileHover={{ scale: 1.05 }}
+          animate={{ scale: [1, 1.08, 1], rotate: [0, -3, 3, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          whileHover={{ scale: 1.12 }}
           whileTap={{ scale: 0.97 }}
-          className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold w-full justify-center mt-0.5
+          className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold w-full justify-center mt-0.5 shadow-sm
             ${isWeekend
-              ? "bg-amber-100 text-amber-700 border border-amber-200"
-              : "bg-pink-100 text-pink-700 border border-pink-200"
+              ? "bg-amber-200 text-amber-800 border border-amber-300"
+              : "bg-pink-200 text-pink-800 border border-pink-300"
             }`}
         >
           <span>🎂</span>
