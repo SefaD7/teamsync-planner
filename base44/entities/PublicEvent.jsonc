@@ -1,0 +1,28 @@
+{
+  "name": "PublicEvent",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the event (YYYY-MM-DD)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Name of the public event"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Fun and insightful summary of the event"
+    },
+    "emoji": {
+      "type": "string",
+      "description": "Representative emoji for the event"
+    }
+  },
+  "required": [
+    "date",
+    "title",
+    "summary"
+  ]
+}

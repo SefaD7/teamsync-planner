@@ -1,0 +1,29 @@
+{
+  "name": "TeamEntry",
+  "type": "object",
+  "properties": {
+    "member_email": {
+      "type": "string",
+      "description": "Email of the team member"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date for this entry (YYYY-MM-DD)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "office",
+        "wfh",
+        "leave"
+      ],
+      "description": "Working status for the day"
+    }
+  },
+  "required": [
+    "member_email",
+    "date",
+    "status"
+  ]
+}

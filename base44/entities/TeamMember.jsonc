@@ -1,0 +1,31 @@
+{
+  "name": "TeamMember",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Full name of the team member"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email of the team member (links to user account)"
+    },
+    "avatar_color": {
+      "type": "string",
+      "description": "Color for the avatar circle"
+    },
+    "role": {
+      "type": "string",
+      "description": "Job title or role"
+    },
+    "birthday": {
+      "type": "string",
+      "format": "date",
+      "description": "Birthday of the team member (YYYY-MM-DD)"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ]
+}
